@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #ffccd5, #ff7eb9);
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+h1, h2, p {
+  margin: 10px 0;
+  line-height: 1.4;
+}
+
+#messages {
+  max-width: 90%;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  width: 20px; /* will be overridden by JS */
+  height: 20px; /* overridden by JS */
+  background: red;
+  transform: rotate(-45deg);
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -50%;
+  left: 0;
+}
+.heart::after {
+  left: 50%;
+  top: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(-1000px) rotate(-45deg); opacity: 0; }
+}
+
+
+button {
+  padding: 12px 22px;
+  font-size: 1rem;
+  margin-top: 20px;
+  background: #ff4d6d;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0px 5px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+button:hover { transform: scale(1.05); }
+
+/* Responsive text */
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+  p { font-size: 1rem; }
+  button { font-size: 0.9rem; padding: 10px 18px; }
+}
